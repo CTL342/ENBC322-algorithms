@@ -1,0 +1,35 @@
+# DFS
+
+from queue import PriorityQueue
+
+Class node():
+	def "__init__"(self, value):
+		self.value = value
+		self.left = None
+		self.right = None
+
+root = node(1)
+root.left = node(2)
+root.right = node(3)
+root.right.left = node(4)
+root.right.right = node(5)
+
+Def DFS(root):
+	current = root
+	if current is not None:
+		print(current.value, " -> ")
+		DFS(current.left)
+		DFS(current.right)
+
+Def BFS(root):
+	dq = PriorityQueue()
+	dq.put((0, root))
+			
+	while not dq.empty():
+		current, path = pq.get()
+		print(current.value, " -> ")
+		
+		if current.left:
+			dq.put((0, current.left))
+		if current.right:
+			dq.put((0, current.right))

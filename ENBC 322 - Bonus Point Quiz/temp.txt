@@ -1,0 +1,33 @@
+From queue import priorityqueue
+
+G = {'1': {'2', 2; '3', 4},
+     '2': {'3', 1; '4', 7},
+     '3': {'5', 3},
+     '4': {'2', 1; '6', 1},
+     '5': {'4', 2; '6', 7},
+}
+
+Def dijkstras_shortest_path(graph, start):
+	pq = PriorityQueue()
+	pq.put((0,start))	
+
+	distances = {start, 0}
+
+	while len(pq) > 0:
+		current_dist, current_node = pq.get()
+
+		if current_dist > distances[current_node]:
+			continue
+
+		for node, dist in graph[current_node].items():
+			new_dist = current_dist + dist
+			
+			if new_dist < distances[new_node]:
+				distances[new_node] = new_dist
+				pq.put((new_dist, new_node))
+	
+	return distances
+			
+
+Shortest_path = dijkstras_shortest_path(G, '1')
+print(Shortest_path)
